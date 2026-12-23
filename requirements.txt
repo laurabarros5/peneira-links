@@ -1,0 +1,25 @@
+# --- Captura (Telegram via HTTP puro, sem framework de bot) ---
+requests>=2.32
+
+# --- Extração ---
+yt-dlp>=2025.1.1          # metadados de Instagram / TikTok / YouTube (sem baixar vídeo)
+trafilatura>=2.0          # texto principal de artigos
+beautifulsoup4>=4.12      # fallback: <title>, meta description, og:tags
+lxml>=5.0
+
+# --- Classificação (Gemini) + busca web gratuita (DuckDuckGo) ---
+google-genai>=1.0.0
+ddgs>=9.0
+
+# --- Exportação ---
+gspread>=6.1
+google-auth>=2.30
+
+# --- Interface local ---
+fastapi>=0.115
+uvicorn>=0.30
+
+# --- Utilidades ---
+python-dotenv>=1.0
+pydantic>=2.7
+pyyaml>=6.0

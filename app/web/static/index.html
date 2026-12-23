@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triagem · Peneira Links</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <h1>Peneira Links <span class="sub">triagem</span> <span class="marca">Laura Lab</span></h1>
+      <div class="atualizar">
+        <span id="etapa" class="etapa" aria-live="polite"></span>
+        <a class="btn" href="/acervo">▦ Acervo</a>
+        <button id="btn-adicionar" class="btn" aria-expanded="false" aria-controls="painel-adicionar">＋ Adicionar links</button>
+        <button id="btn-atualizar" class="btn">↻ Buscar novos links</button>
+      </div>
+    </div>
+    <nav id="abas" class="abas" role="tablist"></nav>
+  </header>
+
+  <section id="painel-adicionar" class="painel" hidden>
+    <label class="campo">
+      <span>Links (um por linha; texto na mesma linha vira a nota dele)</span>
+      <textarea id="add-texto" rows="6" placeholder="https://site.com/artigo
+https://www.instagram.com/p/XXXX/  inspiração estética
+Cole aqui uma coluna inteira de uma planilha ou um trecho de caderno: os links são encontrados sozinhos."></textarea>
+    </label>
+    <label class="campo">
+      <span>Nota para todos (opcional, usada nas linhas sem nota)</span>
+      <input id="add-nota" type="text" placeholder="ex.: importado da planilha antiga">
+    </label>
+    <div class="acoes">
+      <label class="check"><input id="add-classificar" type="checkbox" checked> Classificar logo depois</label>
+      <button id="add-enviar" class="btn primario">Adicionar à fila</button>
+      <span id="add-resumo" class="salvo"></span>
+    </div>
+    <p class="dica">No plano gratuito do Gemini há um limite diário. Se ele acabar, o que faltar fica em “Na fila” e é classificado na próxima vez.</p>
+  </section>
+
+  <main id="lista" class="lista" aria-live="polite"></main>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+  <script src="/static/cores.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

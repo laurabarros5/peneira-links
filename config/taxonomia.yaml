@@ -1,0 +1,147 @@
+# ============================================================================
+#  PERSONALIZE AQUI: categorias, abas, colunas e tags
+# ============================================================================
+#
+# Este é o ÚNICO arquivo que você precisa editar para adaptar o programa ao seu
+# uso. A classificação, a triagem, o acervo e a exportação leem tudo daqui.
+#
+# RECOMENDADO: copie este arquivo para "config/taxonomia.local.yaml" e edite a
+# cópia. Ela tem prioridade sobre esta e não vai para o Git, então você pode
+# atualizar o projeto sem perder as suas categorias.
+#
+# Depois de editar:
+#   1. rode  python scripts/criar_abas.py   (cria na planilha as abas que faltam)
+#   2. feche e abra a triagem de novo
+#
+# OPÇÕES DE CADA CATEGORIA
+#   (chave)           identificador interno: minúsculas, sem espaço nem acento.
+#                     Evite mudar depois que já houver itens salvos nela.
+#   aba               nome da aba na planilha, IGUAL ao que está lá.
+#   nome              (opcional) nome curto para os botões. Padrão: o mesmo da aba.
+#   cor               (opcional) cor na interface, em "#rrggbb".
+#   descricao         explica à IA o que entra aqui. É o que mais influencia a
+#                     classificação: seja específico.
+#   instrucoes        (opcional) orientação extra para a IA preencher os campos.
+#   colunas           colunas da planilha, na ordem (ver abaixo).
+#   tags              a IA só pode escolher desta lista.
+#   max_tags          (opcional) limite de tags por item. Ex.: 1 = tag única.
+#   tag_se_vazio      (opcional) tag usada se a IA não escolher nenhuma:
+#                     { video: tag-para-videos, outros: tag-para-o-resto }
+#   palavras_na_nota  (opcional) se a sua nota tiver uma destas expressões, o item
+#                     vai obrigatoriamente para esta categoria.
+#   so_com_nota       (opcional) true = orienta a IA a só usar esta categoria se a nota
+#                     pedir. É uma orientação: às vezes ela pode não seguir.
+#
+# COLUNAS:  { coluna: "Nome na linha 1 da planilha", campo: nome_interno }
+#   Campos que o programa já sabe preencher:
+#     url_post            link do post, sem rastreadores
+#     link_principal      site/ferramenta que o post cita (ou o post, se não achar)
+#     fonte_original      fonte encontrada na busca (vazio, se não achar)
+#     links_relacionados  até 3 links úteis, além do de inscrição
+#     titulo_resumo       título curto + resumo de 1 frase
+#     descricao_pt        resumo em português
+#     descricao_en        resumo em inglês
+#     data_publicacao     data do post/artigo
+#     nome_evento, data_evento, deadline   dados de eventos
+#     tags                tags escolhidas
+#
+#   Campo NOVO, só seu: invente um nome em "campo" e explique em "instrucao" o que
+#   a IA deve escrever. Sem "instrucao", a coluna fica vazia para você preencher:
+#     - { coluna: "Público", campo: publico, instrucao: "Para quem é este conteúdo" }
+#     - { coluna: "Minhas observações", campo: observacoes }
+
+# Quem usa o programa. Ajuda a IA a escrever resumos úteis para você.
+perfil: "uma pessoa que pesquisa e produz conteúdo"
+
+categorias:
+
+  evento:
+    aba: "Eventos"
+    cor: "#e038f7"
+    descricao: "Eventos, congressos, cursos, oficinas, chamadas de trabalhos e editais."
+    colunas:
+      - { coluna: "Link do post",        campo: url_post }
+      - { coluna: "Nome do evento",      campo: nome_evento }
+      - { coluna: "Descrição",           campo: descricao_pt }
+      - { coluna: "Data do evento",      campo: data_evento }
+      - { coluna: "Prazo de inscrição",  campo: deadline }
+      - { coluna: "Tags",                campo: tags }
+      - { coluna: "Links relacionados",  campo: links_relacionados }
+    tags: [presencial, online, gratuito, pago, outro]          # exemplos: troque pelas suas
+
+  recurso:
+    aba: "Sites interativos e recursos"
+    nome: "Sites e recursos"
+    cor: "#7939f7"
+    descricao: "Ferramentas, sites interativos, bibliotecas, tutoriais e outros recursos para usar."
+    colunas:
+      - { coluna: "Endereço",                campo: link_principal }
+      - { coluna: "Descrição em Português",  campo: descricao_pt }
+      - { coluna: "Descrição em Inglês",     campo: descricao_en }
+      - { coluna: "Tags",                    campo: tags }
+    tags: [ferramenta, site, biblioteca, material de estudo, outro]   # exemplos: troque pelas suas
+
+  tema:
+    aba: "Temas para conteúdo"
+    cor: "#39f758"
+    descricao: "Ideias de post ou vídeo, pautas, repertório teórico, notícias e artigos para ler."
+    colunas:
+      - { coluna: "Link do post",                campo: url_post }
+      - { coluna: "Data da publicação",          campo: data_publicacao }
+      - { coluna: "Título / Resumo",             campo: titulo_resumo }
+      - { coluna: "Tags",                        campo: tags }
+      - { coluna: "Fonte / Artigo",              campo: fonte_original }
+      - { coluna: "Fontes e links relacionados", campo: links_relacionados }
+    tags: [para ler, para escrever, para gravar, referência, outro]   # exemplos: troque pelas suas
+
+  estetica:
+    aba: "Inspiração estética"
+    cor: "#98f739"
+    descricao: "Só a forma importa: design, técnica de gravação ou edição, estilo de arte, tipografia."
+    instrucoes: "Em `descricao_pt`, descreva o que observar na forma (design, edição, enquadramento, tipografia, estilo)."
+    palavras_na_nota: ["inspiração estética", "estétic", "só a forma", "apenas a forma"]
+    so_com_nota: true
+    colunas:
+      - { coluna: "Link da referência", campo: url_post }
+      - { coluna: "Descrição",          campo: descricao_pt }
+      - { coluna: "Tag",                campo: tags }
+    tags: [em movimento, estático]                             # exemplos: troque pelas suas
+    max_tags: 1
+    tag_se_vazio: { video: em movimento, outros: estático }
+
+  # --------------------------------------------------------------------------
+  #  MODELOS PARA AS SUAS CATEGORIAS
+  #  Troque aba, descricao, colunas e tags. Enquanto forem só modelos, a IA não
+  #  deve usá-las sozinha: "so_com_nota: true" pede que espere a nota. Apague as linhas
+  #  "so_com_nota" e "palavras_na_nota" quando a categoria estiver pronta.
+  #  Não quer usar? Apague o bloco inteiro. Quer mais? Copie um bloco.
+  # --------------------------------------------------------------------------
+
+  personalizada_1:
+    aba: "Categoria personalizada 1"
+    cor: "#ff9f1c"
+    descricao: "Descreva aqui o que deve entrar nesta categoria."
+    palavras_na_nota: ["personalizada 1"]
+    so_com_nota: true
+    colunas:
+      - { coluna: "Link",       campo: url_post }
+      - { coluna: "Título",     campo: titulo_resumo }
+      - { coluna: "Descrição",  campo: descricao_pt }
+      - { coluna: "Coluna A",   campo: coluna_a, instrucao: "Explique aqui o que a IA deve escrever nesta coluna. Enquanto for só um modelo, deixe vazio." }
+      - { coluna: "Coluna B",   campo: coluna_b }              # sem instrucao: você preenche
+      - { coluna: "Tags",       campo: tags }
+    tags: [tag 1, tag 2, tag 3]
+
+  personalizada_2:
+    aba: "Categoria personalizada 2"
+    cor: "#1cc8ff"
+    descricao: "Descreva aqui o que deve entrar nesta categoria."
+    palavras_na_nota: ["personalizada 2"]
+    so_com_nota: true
+    colunas:
+      - { coluna: "Link",         campo: link_principal }
+      - { coluna: "Descrição",    campo: descricao_pt }
+      - { coluna: "Data",         campo: data_publicacao }
+      - { coluna: "Observações",  campo: observacoes }         # sem instrucao: você preenche
+      - { coluna: "Tags",         campo: tags }
+    tags: [tag 1, tag 2, tag 3]

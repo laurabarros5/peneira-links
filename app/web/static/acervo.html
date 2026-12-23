@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acervo · Peneira Links</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <h1>Peneira Links <span class="sub">acervo</span> <span class="marca">Laura Lab</span></h1>
+      <div class="atualizar">
+        <span id="lido" class="etapa" aria-live="polite"></span>
+        <a class="btn" href="/">✓ Triagem</a>
+        <button id="btn-recarregar" class="btn">↻ Atualizar da planilha</button>
+      </div>
+    </div>
+    <nav id="cats" class="cats" role="tablist" aria-label="Abas da planilha"></nav>
+  </header>
+
+  <section class="filtros" aria-label="Filtros">
+    <input id="busca" type="search" placeholder="Buscar nesta aba (título, descrição, link, tag…)" aria-label="Buscar">
+    <div id="filtro-tags" class="chips"></div>
+  </section>
+
+  <main id="grade" class="grade" aria-live="polite"></main>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+  <script src="/static/cores.js"></script>
+  <script src="/static/acervo.js"></script>
+</body>
+</html>
